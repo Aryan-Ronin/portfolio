@@ -1,0 +1,485 @@
+<!DOCTYPE html>
+<html lang="en" xmlns="http://www.w3.org/1999/html">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Your Name - Portfolio</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            line-height: 1.6;
+            color: #1e3a8a;
+            background-color: #ffffff;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header */
+        .header {
+            background-color: #3b82f6;
+            color: white;
+            padding: 1rem 0;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+        }
+
+        .nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            padding: 8px 16px;
+            border-radius: 4px;
+            transition: background-color 0.3s;
+        }
+
+        .nav-links a:hover,
+        .nav-links a.active {
+            background-color: #1d4ed8;
+        }
+
+        /* Pages */
+        .page {
+            display: none;
+            padding-top: 80px;
+            min-height: 100vh;
+        }
+
+        .page.active {
+            display: block;
+        }
+
+        /* Hero Section */
+        .hero {
+            background-color: #eff6ff;
+            padding: 4rem 0;
+            text-align: center;
+        }
+
+        .hero h1 {
+            font-size: 2.5rem;
+            color: #1e3a8a;
+            margin-bottom: 0.5rem;
+        }
+
+        .hero h2 {
+            font-size: 1.5rem;
+            color: #3b82f6;
+            margin-bottom: 1rem;
+        }
+
+        .hero p {
+            font-size: 1.1rem;
+            color: #64748b;
+            margin-bottom: 2rem;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .buttons {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 12px 24px;
+            border: none;
+            border-radius: 6px;
+            font-size: 1rem;
+            cursor: pointer;
+            text-decoration: none;
+            display: inline-block;
+            transition: all 0.3s;
+        }
+
+        .btn-primary {
+            background-color: #3b82f6;
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background-color: #1d4ed8;
+        }
+
+        .btn-secondary {
+            background-color: white;
+            color: #3b82f6;
+            border: 2px solid #3b82f6;
+        }
+
+        .btn-secondary:hover {
+            background-color: #3b82f6;
+            color: white;
+        }
+
+        /* Content Sections */
+        .content {
+            padding: 3rem 0;
+        }
+
+        .section {
+            margin-bottom: 3rem;
+        }
+
+        .section h2 {
+            font-size: 2rem;
+            color: #1e3a8a;
+            margin-bottom: 1.5rem;
+            text-align: center;
+        }
+
+        .section h3 {
+            font-size: 1.5rem;
+            color: #1e3a8a;
+            margin-bottom: 1rem;
+        }
+
+        /* Cards */
+        .card {
+            background-color: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 8px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .card h3 {
+            color: #1e3a8a;
+            margin-bottom: 0.5rem;
+        }
+
+        .card p {
+            color: #64748b;
+            margin-bottom: 1rem;
+        }
+
+        /* Grid layouts */
+        .grid {
+            display: grid;
+            gap: 2rem;
+            margin: 2rem 0;
+        }
+
+        .grid-2 {
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        }
+
+        .grid-3 {
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        }
+
+        /* Tags */
+        .tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin: 1rem 0;
+        }
+
+        .tag {
+            background-color: #dbeafe;
+            color: #1e3a8a;
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-weight: 500;
+        }
+
+        /* Lists */
+        .simple-list {
+            list-style: none;
+            padding: 0;
+        }
+
+        .simple-list li {
+            background-color: #f8fafc;
+            padding: 1rem;
+            margin-bottom: 0.5rem;
+            border-left: 4px solid #3b82f6;
+            border-radius: 4px;
+        }
+
+        /* Contact */
+        .contact-info {
+            background-color: #eff6ff;
+            padding: 2rem;
+            border-radius: 8px;
+            text-align: center;
+        }
+
+        .contact-info a {
+            color: #3b82f6;
+            text-decoration: none;
+            font-weight: 500;
+        }
+
+        .contact-info a:hover {
+            text-decoration: underline;
+        }
+
+        /* Mobile responsive */
+        @media (max-width: 768px) {
+            .nav {
+                flex-direction: column;
+                gap: 1rem;
+            }
+
+            .nav-links {
+                gap: 1rem;
+            }
+
+            .hero h1 {
+                font-size: 2rem;
+            }
+
+            .hero h2 {
+                font-size: 1.2rem;
+            }
+
+            .buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .btn {
+                width: 200px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <nav class="nav">
+                <div class="logo">Aryan Singhvishesh</div>
+                <div class="nav-links">
+                    <a href="#" onclick="showPage('home')" class="active" id="home-nav">Home</a>
+                    <a href="education.html" onclick="showPage('education')" id="education-nav">Education</a>
+                    <a href="projects.html" onclick="showPage('projects')" id="projects-nav">Projects</a>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Home Page -->
+    <div id="home-page" class="page active">
+        <section class="hero">
+            <div class="container">
+                <h1>Aryan Singhvishesh</h1>
+                <h2>Computer Science Student</h2>
+                <p>Passionate about creating innovative technological solutions and building the future through code. Dedicated to continuous learning and applying cutting-edge technologies to solve real-world problems.</p>
+                <div class="buttons">
+                    <a href="projects.html"><button class="btn btn-primary" onclick="showPage('projects')">View Projects</button></a>
+                    <a href="education.html"><button class="btn btn-secondary" onclick="showPage('education')">My Education</button></a>
+                </div>
+            </div>
+        </section>
+
+        <section class="content">
+            <div class="container">
+                <div class="section">
+                    <h3>About Me</h3>
+                    <p>I'm a dedicated Computer Science student with a passion for software development and emerging technologies. My goal is to leverage technology to create meaningful solutions that make a positive impact on people's lives.</p>
+                </div>
+
+                <div class="section">
+                    <h3>Get In Touch</h3>
+                    <div class="grid grid-2">
+                        <div class="contact-info">
+                            <h4>Email</h4>
+                            <a href="mailto:your.email@example.com">mvsaryan@gmail.com</a>
+                        </div>
+                        <div class="contact-info">
+                            <h4>LinkedIn</h4>
+                            <a href="https://linkedin.com/in/yourname" target="_blank">linkedin.com/in/yourname</a>
+                        </div>
+                        <div class="contact-info">
+                            <h4>GitHub</h4>
+                            <a href="https://github.com/yourname" target="_blank">github.com/yourname</a>
+                        </div>
+                        <div class="contact-info">
+                            <h4>Phone</h4>
+                            <a href="tel:+15551234567">+1 (555) 123-4567</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Education Page -->
+    <div id="education-page" class="page">
+        <section class="content">
+            <div class="container">
+                <h2>Education & Skills</h2>
+
+                <div class="card">
+                    <h3>Your University</h3>
+                    <p><strong>Bachelor of Science in Computer Science</strong></p>
+                    <p>Expected Graduation: May 2026</p>
+                    <p>GPA: 3.8/4.0</p>
+                </div>
+
+                <div class="section">
+                    <h3>Relevant Coursework</h3>
+                    <div class="tags">
+                        <span class="tag">Data Structures & Algorithms</span>
+                        <span class="tag">Web Development</span>
+                        <span class="tag">Database Systems</span>
+                        <span class="tag">Software Engineering</span>
+                        <span class="tag">Object-Oriented Programming</span>
+                        <span class="tag">Computer Networks</span>
+                        <span class="tag">Operating Systems</span>
+                        <span class="tag">Machine Learning</span>
+                    </div>
+                </div>
+
+                <div class="section">
+                    <h3>Technical Skills</h3>
+                    <div class="tags">
+                        <span class="tag">JavaScript</span>
+                        <span class="tag">Python</span>
+                        <span class="tag">Java</span>
+                        <span class="tag">C++</span>
+                        <span class="tag">HTML/CSS</span>
+                        <span class="tag">React</span>
+                        <span class="tag">Node.js</span>
+                        <span class="tag">Git</span>
+                        <span class="tag">SQL</span>
+                        <span class="tag">MongoDB</span>
+                    </div>
+                </div>
+
+                <div class="section">
+                    <h3>Achievements</h3>
+                    <ul class="simple-list">
+                        <li>Dean's List (Fall 2023, Spring 2024)</li>
+                        <li>Computer Science Excellence Award</li>
+                        <li>Hackathon Winner - Tech Innovation 2024</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Projects Page -->
+    <div id="projects-page" class="page">
+        <section class="content">
+            <div class="container">
+                <h2>Projects & Hobbies</h2>
+
+                <div class="section">
+                    <h3>Featured Projects</h3>
+                    <div class="grid grid-2">
+                        <div class="card">
+                            <h3>E-Commerce Platform</h3>
+                            <p>Full-stack web application with user authentication, shopping cart, and payment integration</p>
+                            <div class="tags">
+                                <span class="tag">React</span>
+                                <span class="tag">Node.js</span>
+                                <span class="tag">MongoDB</span>
+                                <span class="tag">Stripe API</span>
+                            </div>
+                        </div>
+
+                        <div class="card">
+                            <h3>Task Management System</h3>
+                            <p>Collaborative project management tool with real-time updates and team collaboration features</p>
+                            <div class="tags">
+                                <span class="tag">JavaScript</span>
+                                <span class="tag">Express</span>
+                                <span class="tag">MySQL</span>
+                                <span class="tag">Socket.io</span>
+                            </div>
+                        </div>
+
+                        <div class="card">
+                            <h3>Algorithm Visualizer</h3>
+                            <p>Interactive tool for visualizing sorting algorithms built with Python</p>
+                            <div class="tags">
+                                <span class="tag">Python</span>
+                                <span class="tag">Tkinter</span>
+                                <span class="tag">Matplotlib</span>
+                            </div>
+                        </div>
+
+                        <div class="card">
+                            <h3>Portfolio Website</h3>
+                            <p>Responsive personal portfolio built with HTML, CSS, and JavaScript</p>
+                            <div class="tags">
+                                <span class="tag">HTML</span>
+                                <span class="tag">CSS</span>
+                                <span class="tag">JavaScript</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="section">
+                    <h3>Hobbies & Interests</h3>
+                    <div class="grid grid-3">
+                        <div class="card">
+                            <h3>Coding Projects</h3>
+                            <p>Building personal projects and experimenting with new technologies</p>
+                        </div>
+                        <div class="card">
+                            <h3>Open Source</h3>
+                            <p>Contributing to various open source projects and learning from the community</p>
+                        </div>
+                        <div class="card">
+                            <h3>Competitive Programming</h3>
+                            <p>Participating in coding competitions and solving algorithmic challenges</p>
+                        </div>
+                        <div class="card">
+                            <h3>Technology Blogging</h3>
+                            <p>Writing about new technologies, tutorials, and sharing learning experiences</p>
+                        </div>
+                        <div class="card">
+                            <h3>Hackathons</h3>
+                            <p>Building innovative solutions under time constraints with diverse teams</p>
+                        </div>
+                        <div class="card">
+                            <h3>Photography</h3>
+                            <p>Capturing moments and exploring creative visual storytelling</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <script src="portfolio.js"></script>
+</body>
+</html>
